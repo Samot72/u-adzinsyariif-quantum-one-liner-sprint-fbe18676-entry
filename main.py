@@ -14,8 +14,12 @@ LINE = (
     "looked at the read receipt."
 )
 
+# Sealed gate for this competition: 1 to 280 characters.
+MAX_CHARS = 280
+
 
 def main() -> None:
+    assert 1 <= len(LINE) <= MAX_CHARS, f"line is {len(LINE)} chars"
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     entry = out_dir / "entry.txt"
